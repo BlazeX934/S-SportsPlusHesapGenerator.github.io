@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>S-Sports Plus Hesap Generator</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #1c1c3c, #0f0f1a);
+  color: #fff;
+  text-align: center;
+  padding-top: 60px;
+}
+h1 {
+  color: #ffcc00;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px #000;
+}
+h2 {
+  color: #00ffcc;
+  font-size: 1em;
+  margin-bottom: 25px;
+  text-shadow: 0 0 5px #000;
+}
+.container {
+  background: rgba(0,0,0,0.85);
+  padding: 30px;
+  border-radius: 15px;
+  width: 450px;
+  margin: auto;
+  box-shadow: 0 0 20px #ffcc00;
+  animation: fadeIn 1s ease-in-out;
+}
+button {
+  background: #ffcc00;
+  border: none;
+  color: black;
+  padding: 12px 25px;
+  margin: 10px 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+button:hover {
+  background: #e6b800;
+}
+#loading {
+  display: none;
+  margin-top: 20px;
+}
+.bar {
+  width: 0%;
+  height: 10px;
+  background: #00ffcc;
+  border-radius: 5px;
+  transition: width 2s;
+}
+#result {
+  margin-top: 20px;
+  font-size: 1.1em;
+  color: #00ffcc;
+}
+.code-box {
+  background: #111;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  word-break: break-all;
+}
+.copy-btn {
+  background: #00ffcc;
+  color: #000;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+}
+.copy-btn:hover {
+  background: #00cca3;
+}
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+<body>
+
+<h1>S-Sports Plus Hesap Generator</h1>
+<h2>Blazceox Tarafından Yapılmıştır</h2>
+<div class="container">
+  <p>Hesap almak için butona basın</p>
+  <button onclick="generateAccount()">Hesap Üret</button>
+  
+  <div id="loading">
+    <p>Hesap hazırlanıyor...</p>
+    <div class="bar" id="bar"></div>
+  </div>
+  
+  <div id="result"></div>
+</div>
+
+<script>
+// Tüm hesaplar
+const accounts = [
+"umitto98@gmail.com:Painkiller98 | PackageName = Aylık Paket",
+"iskendersahin310@gmail.com:Skenders61 | PackageName = Aylık Paket",
+"berkaydevecioglu@outlook.com:berkay123. | PackageName = Yıllık Paket",
+"semih.erarslan.se@gmail.com:Ds260715. | PackageName = Yıllık Paket",
+"atarslan-54@hotmail.com:7185620Aa | PackageName = Aylık Paket",
+"tektimur@gmail.com:02102006t | PackageName = Aylık Paket",
+"uguraksuuu@icloud.com:Ka060812 | PackageName = Aylık Paket",
+"e.aydintasdemir@gmail.com:Aydin3405 | PackageName = Aylık Paket",
+"ergnpinar@gmail.com:Ultrask90. | PackageName = Aylık Paket",
+"furkannakliyatars@gmail.com:05330569245furkan3950 | PackageName = Aylık Paket",
+"keciliuzeyir1907@gmail.com:kanarya1907 | PackageName = Yıllık Paket",
+"ebargun@gmail.com:ebarg22952295-+ | PackageName = Yıllık Paket",
+"bymosesrose@gmail.com:699203mg | PackageName = Aylık Paket",
+"ibugradalma0755@gmail.com:321684597Bb | PackageName = KabloTV S Sport Plus (12 Ay Taahhütlü)",
+"oguzhan081612@gmail.com:Oguzhanduran1989 | PackageName = Aylık Paket",
+"ustaaleren@gmail.com:Aa02032014 | PackageName = Yıllık Paket",
+"53habergazetesi@gmail.com:tahsin12345 | PackageName = Yıllık Paket",
+"adnanicin.barcelona@outlook.com:Adnanicin33 | PackageName = Yıllık Paket",
+"fatihkarakaya01@hotmail.com:Tf2390225 | PackageName = Aylık Paket",
+"kamilakar48@gmail.com:008451Kmlop@ | PackageName = Aylık Paket",
+"umut_kurtcobain@hotmail.com:Umut4848 | PackageName = Aylık Paket",
+"incselcuk@gmail.com:Selcuk17 | PackageName = Aylık Paket",
+"dogakan.altun@gmail.com:Dogakan.1 | PackageName = Aylık Paket",
+"Burakturgut365@gmail.com:Burak.123 | PackageName = Aylık Paket",
+"baranay_2121@outlook.com:Baranay21. | PackageName = Aylık Paket",
+"okanadin9395@gmail.com:182263od | PackageName = Aylık Paket",
+"ulaszyrt@gmail.com:ulas3707 | PackageName = Yıllık Paket",
+"ibrahimergul1979@icloud.com:Poyraz01 | PackageName = Aylık Paket",
+"dagfurkansezer@gmail.com:sezer123 | PackageName = Yıllık Paket",
+"hasanakgul942@gmail.com:amirim4530 | PackageName = Yıllık Paket",
+"cenkerfiratureyy@gmail.com:Cenker87 | PackageName = Yıllık Paket",
+"sametcan_oksuz@hotmail.com:18.Anadolu93 | PackageName = Aylık Paket",
+"efucar13@gmail.com:8071faf4d | PackageName = Aylık Paket",
+"berknarin08@gmail.com:Berk-narin2008 | PackageName = Aylık Paket",
+"kmladymn92@hotmail.com:Fener190754 | PackageName = Aylık Paket",
+"oguzhan.bozkirr@gmail.com:Aa06327103 | PackageName = Aylık Paket",
+"enessurerr0@gmail.com:12345,,..e06231973 | PackageName = KabloTV S Sport Plus (12 Ay Taahhütlü)",
+"muhammedag64@gmail.com:Seferoglu3 | PackageName = Aylık Paket",
+"erkanferhat0@gmail.com:Ferhat.61 | PackageName = Yıllık Paket",
+"ozcanozkap51@gmail.com:Ozcan2906 | PackageName = Aylık Paket",
+"cubukemre@gmail.com:Camelsoft5 | PackageName = Aylık Paket",
+"emirhantrkmn80@gmail.com:34803480Emo | PackageName = Aylık Paket",
+"novahdmete@gmail.com:mete123mete | PackageName = Aylık Paket",
+"nowaryesblack@gmail.com:miril1071 | PackageName = Aylık Paket",
+"aknnq19@gmail.com:akın122388 | PackageName = Aylık Paket",
+"hemremerdan@gmail.com:009tmn2002gtrs | PackageName = Yıllık Paket",
+"cancelik05@gmail.com:Can.060197 | PackageName = Aylık Paket",
+"d_devrim@windowslive.com:R.k90fener | PackageName = Aylık Paket",
+"user91911@gmail.com:9560356299i | PackageName = Aylık Paket",
+"sahinerahmet32@gmail.com:Y!Z7mDCwr4wSeg9 | PackageName = Aylık Paket",
+"ulkerbahadir1@gmail.com:547896321baha | PackageName = Aylık Paket",
+"ygtdemir1907@gmail.com:Killforyou1907 | PackageName = Aylık Paket",
+"berkankaplan48@gmail.com:beko4156 | PackageName = Aylık Paket",
+"alperenkorkmaz587@gmail.com:sananelaN132. | PackageName = Aylık Paket",
+"mc2003messi@gmail.com:Kuzenler123 | PackageName = Aylık Paket",
+"memofbalex@gmail.com:20122003Mehmet | PackageName = Yıllık Paket",
+"mumya11111@gmail.com:0123456Mumya | PackageName = Aylık Paket",
+"Ygtdemir1907@gmail.com:Killforyou1907 | PackageName = Aylık Paket",
+"omerbaykara213@gmail.com:05320532.a | PackageName = Aylık Paket",
+"mstyardimci@hotmail.com:mesutbilir12 | PackageName = KabloTV S Sport Plus (12 Ay Taahhütlü)",
+"ramazanilkay9@gmail.com:Ramo3260 | PackageName = Aylık Paket",
+"bkovulmaz@gmail.com:Berat2007 | PackageName = Yıllık Paket",
+"b.gmsky@gmail.com:burak.1234 | PackageName = Yıllık Paket",
+"furkan_bp@hotmail.com:123abc123 | PackageName = Aylık Paket",
+"afurkan25@hotmail.com:Çupamuzuverun61 | PackageName = Yıllık Paket",
+"kbyfb123456@hotmail.com:berkkerem98 | PackageName = Aylık Paket",
+"sporcugorus@gmail.com:Ronaldo73 | PackageName = Aylık Paket",
+"bkutluturkan@gmail.com:u00838333 | PackageName = Yıllık Paket",
+"m.fuatcoruk777@icloud.com:Sudefuat77 | PackageName = Aylık Paket",
+"erkamkorcan@gmail.com:Ke150519 | PackageName = Yıllık Paket",
+"eray945@hotmail.com:eraykaya11 | PackageName = Yıllık Paket",
+"eyaslanyilmaz@gmail.com:aslan0606 | PackageName = Aylık Paket",
+"hadies1980@gmail.com:hadies1980 | PackageName = KabloTV S Sport Plus (12 Ay Taahhütlü)",
+"ertugrultel578@gmail.com:Trabzonspor1461 | PackageName = Yıllık Paket",
+"onurozuyguzz@outlook.com:Cleveland9846 | PackageName = Aylık Paket",
+"ozgurovdur@gmail.com:+Mayıs2016 | PackageName = Yıllık Paket",
+"isoyigit1903@gmail.com:Mert.2006 | PackageName = Aylık Paket",
+"yamanxx@gmail.com:1osmanliy1 | PackageName = Aylık Paket",
+"eminarmancan@gmail.com:Armancan43 | PackageName = Aylık Paket",
+"engin71donmez@gmail.com:3692580147Aac | PackageName = Yıllık Paket",
+"furkankaraalioglu@hotmail.com:To.170816? | PackageName = Yıllık Paket",
+"eniskenar09@gmail.com:eniskenar5894 | PackageName = Aylık Paket",
+"mttt1905@hotmail.com:Mttt849020 | PackageName = Aylık Paket",
+"egemertgurkan@hotmail.com:Ege12345 | PackageName = Aylık Paket",
+"ceyhunturanj@gmail.com:panasonikgd90 | PackageName = Aylık Paket",
+"erkanbatu09@gmail.com:erkan09erkan | PackageName = Aylık Paket",
+"furkan_uzun07@outlook.com:0612Furkan | PackageName = Yıllık Paket",
+"emre_monaco@hotmail.com:11591523502Em | PackageName = Aylık Paket",
+"muhammedaliagcakaya1@hotmail.com:Mami10.5657 | PackageName = Aylık Paket",
+"fynedliveing@outlook.com:MusaKerem860 | PackageName = Aylık Paket",
+"oguzkings1@gmail.com:F6444984b | PackageName = Aylık Paket",
+"tlghnk@hotmail.com:tolgahan1. | PackageName = Yıllık Paket",
+"tolgaatalay91@gmail.com:1324.Kova | PackageName = Yıllık Paket",
+"hamdullah.1998.1905@gmail.com:kaplan72 | PackageName = Aylık Paket",
+"goktanustunn@gmail.com:NateDrake1903 | PackageName = Aylık Paket",
+"mkliver913@gmail.com:Suna1069 | PackageName = Aylık Paket",
+"sualpk39@hotmail.com:Ahmet9030b | PackageName = Aylık Paket",
+"nurol0867@gmail.com:Gog086734ulı | PackageName = Yıllık Paket",
+"ozguro.yl@gmail.com:Han.4851011 | PackageName = Aylık Paket",
+"hasanucar877@gmail.com:Haso0625++ | PackageName = Aylık Paket",
+"emreekiz82@gmail.com:Emrebaba58 | PackageName = Aylık Paket",
+"dylmz077@gmail.com:Kiraz_1907 | PackageName = Aylık Paket",
+"mustafa_erol_97@hotmail.com:694512beko | PackageName = Aylık Paket",
+"serdaralifirat@yandex.com:jkl555zxc | PackageName = Aylık Paket",
+"yusufates3334@gmail.com:Teceli33 | PackageName = Aylık Paket",
+"erkinemirtekin968@gmail.com:Erkin0512 | PackageName = Aylık Paket",
+"burakmeric96@gmail.com:199696bm. | PackageName = Yıllık Paket",
+"artoriasheep3@gmail.com:Asdewq1asd | PackageName = Aylık Paket",
+"celikhakan5255@gmail.com:Hakan@reactyazan5255 | PackageName = Aylık Paket"
+];
+
+// Rastgele hesap seç
+function randomAccount() {
+  return accounts[Math.floor(Math.random() * accounts.length)];
+}
+
+function generateAccount() {
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("loading").style.display = "block";
+  let bar = document.getElementById("bar");
+  bar.style.width = "0%";
+  setTimeout(()=>{ bar.style.width = "100%"; },100);
+
+  setTimeout(()=>{
+    let acc = randomAccount();
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("result").innerHTML = 
+      `<div class="code-box"><span>${acc}</span> <button class="copy-btn" onclick="copyAccount('${acc}')">Kopyala</button></div>`;
+  }, 2000);
+}
+
+function copyAccount(acc) {
+  navigator.clipboard.writeText(acc).then(() => {
+    alert("Hesap kopyalandı: " + acc);
+  });
+}
+</script>
+
+</body>
+</html>
